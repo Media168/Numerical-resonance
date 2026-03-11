@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>數律共鳴_81理數核心解析</title>
+    <title>宙星_數律共鳴_81理數核心解析</title>
     
     <script>
         (function() {
@@ -52,12 +52,19 @@
             width: 100%;
             max-width: 400px;
             text-align: center;
+            flex: 1;
         }
         h1 {
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             letter-spacing: 2px;
             margin-bottom: 20px;
             color: var(--accent);
+            line-height: 1.4;
+        }
+        .brand-subtitle {
+            font-size: 0.9rem;
+            color: #888;
+            display: block;
         }
         .input-group {
             margin-bottom: 20px;
@@ -93,12 +100,13 @@
             background: #333;
             margin-top: 10px;
         }
+        
         /* 圖卡樣式 */
         .result-card {
-            display: none; /* 預設隱藏 */
+            display: none;
             background: #1E1E1E;
             border-radius: 12px;
-            padding: 30px 20px;
+            padding: 30px 20px 45px 20px; /* 底部多留空間給浮水印 */
             margin-top: 20px;
             border: 2px solid #333;
             position: relative;
@@ -106,12 +114,12 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.5);
         }
         .result-number {
-            font-size: 3rem;
+            font-size: 4rem;
             font-weight: bold;
-            color: rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.05);
             position: absolute;
-            top: -10px;
-            right: 10px;
+            top: -15px;
+            right: 15px;
             z-index: 0;
         }
         .card-content {
@@ -144,6 +152,27 @@
             padding-top: 15px;
             border-top: 1px dashed #444;
         }
+        
+        /* 浮水印樣式 */
+        .card-watermark {
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            letter-spacing: 1px;
+            font-weight: bold;
+            z-index: 2;
+        }
+        .page-footer {
+            margin-top: 30px;
+            padding-bottom: 20px;
+            font-size: 0.85rem;
+            color: #555;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
         .actions {
             display: none;
             flex-direction: column;
@@ -155,7 +184,10 @@
 <body>
 
 <div class="container">
-    <h1>數律共鳴_81理數核心解析</h1>
+    <h1>
+        數律共鳴_81理數核心解析
+        <span class="brand-subtitle">Powered by 宙星</span>
+    </h1>
     
     <div class="input-group">
         <input type="text" id="inputString" placeholder="請輸入車牌或電話號碼..." autocomplete="off">
@@ -171,6 +203,7 @@
             <div class="advice" id="cardAdvice">建議</div>
             <div class="lucky-color" id="cardColor">幸運色</div>
         </div>
+        <div class="card-watermark">© Cosmstar 宙星</div>
     </div>
 
     <div class="actions" id="actionButtons">
@@ -178,6 +211,8 @@
         <button class="btn-secondary" onclick="shareCard()">分享至社群</button>
     </div>
 </div>
+
+<div class="page-footer">© Cosmstar 宙星</div>
 
 <script>
     let numerologyData = [];
@@ -204,18 +239,30 @@
             return;
         }
 
-        // 轉換為整數進行 80 取餘數運算
-        const fullNumber = parseInt(numberStr, 10);
-        let remainder = fullNumber % 80;
-        if (remainder === 0) remainder = 80;
+        // 修正邏輯：將每個數字拆解並加總
+        let sum = 0;
+        for (let i = 0; i < numberStr.length; i++) {
+            sum += parseInt(numberStr[i], 10);
+        }
+
+        if (sum === 0) {
+            alert('數字加總為 0，無對應理數，請重新輸入！');
+            return;
+        }
+
+        // 傳統 81 理數：若超過 81 則扣除 80 (例如 82 -> 2)
+        let finalNumber = sum;
+        while (finalNumber > 81) {
+            finalNumber -= 80;
+        }
 
         // 尋找對應資料
-        const result = numerologyData.find(item => item.number === remainder) || numerologyData[0];
+        const result = numerologyData.find(item => item.number === finalNumber) || numerologyData[0];
         
         // 觸發 GA4 事件
         gtag('event', 'calculate_number', {
             'event_category': 'numerology',
-            'value': remainder
+            'value': finalNumber
         });
 
         renderCard(result);
@@ -250,7 +297,7 @@
             });
             
             const link = document.createElement('a');
-            link.download = '數律共鳴_解析圖卡.png';
+            link.download = '數律共鳴_宙星解析圖卡.png';
             link.href = canvas.toDataURL('image/png');
             link.click();
         } catch (err) {
@@ -264,7 +311,7 @@
         if (navigator.share) {
             try {
                 await navigator.share({
-                    title: '數律共鳴_81理數核心解析',
+                    title: '宙星_數律共鳴_81理數核心解析',
                     text: '我剛剛測試了號碼理數，結果超神準！你也來測測看：',
                     url: window.location.href,
                 });
