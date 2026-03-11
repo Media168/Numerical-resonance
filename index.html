@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>數律共鳴_81理數核心解析</title>
+    
+    <script>
+        (function() {
+            const ua = navigator.userAgent || navigator.vendor || window.opera;
+            if (ua.indexOf("Line") > -1) {
+                if (/android/i.test(ua)) {
+                    // Android：嘗試喚醒 Chrome
+                    window.location.href = "intent://" + location.href.replace(/https?:\/\//i, "") + "#Intent;scheme=https;package=com.android.chrome;end";
+                } else {
+                    // iOS 或其他：全螢幕遮罩引導
+                    document.write('<div style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);color:white;z-index:9999;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;"><h2>請點擊右上角 (或右下角)<br><br>選擇「以預設瀏覽器開啟」<br><br>以確保圖卡下載與分享功能正常運作</h2></div>');
+                }
+            }
+        })();
+    </script>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        :root {
+            --bg-color: #121212;
+            --text-color: #E0E0E0;
+            --primary: #4169E1;
+            --accent: #FFD700;
+        }
+        body {
+            font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+            min-height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1rem;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background: #1E1E1E;
+            color: white;
+            box-sizing: border-box;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 8px;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        button:hover {
+            opacity: 0.8;
+        }
+        .btn-secondary {
+            background: #333;
+            margin-top: 10px;
+        }
+        /* 圖卡樣式 */
+        .result-card {
+            display: none; /* 預設隱藏 */
+            background: #1E1E1E;
+            border-radius: 12px;
+            padding: 30px 20px;
+            margin-top: 20px;
+            border: 2px solid #333;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        .result-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.1);
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            z-index: 0;
+        }
+        .card-content {
+            position: relative;
+            z-index: 1;
+        }
+        .level-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            background: #333;
+        }
+        .title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .description, .advice {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 15px 0;
+            color: #CCC;
+        }
+        .lucky-color {
+            font-size: 0.9rem;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed #444;
+        }
+        .actions {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>數律共鳴_81理數核心解析</h1>
+    
+    <div class="input-group">
+        <input type="text" id="inputString" placeholder="請輸入車牌或電話號碼..." autocomplete="off">
+        <button onclick="calculateNumber()">開始解析</button>
+    </div>
+
+    <div id="resultCard" class="result-card">
+        <div class="result-number" id="bgNumber">81</div>
+        <div class="card-content">
+            <div class="level-badge" id="cardLevel">等級</div>
+            <div class="title" id="cardTitle">標題</div>
+            <div class="description" id="cardDesc">說明</div>
+            <div class="advice" id="cardAdvice">建議</div>
+            <div class="lucky-color" id="cardColor">幸運色</div>
+        </div>
+    </div>
+
+    <div class="actions" id="actionButtons">
+        <button onclick="downloadCard()">儲存結果圖卡</button>
+        <button class="btn-secondary" onclick="shareCard()">分享至社群</button>
+    </div>
+</div>
+
+<script>
+    let numerologyData = [];
+
+    // 初始化時讀取 JSON
+    window.onload = async () => {
+        try {
+            const response = await fetch('data.json');
+            const json = await response.json();
+            numerologyData = json.data;
+        } catch (error) {
+            console.error('無法讀取資料庫:', error);
+            alert('系統資料載入失敗，請確認 data.json 佈署狀態。');
+        }
+    };
+
+    function calculateNumber() {
+        const rawInput = document.getElementById('inputString').value;
+        // 過濾只保留數字
+        const numberStr = rawInput.replace(/\D/g, ''); 
+        
+        if (!numberStr) {
+            alert('請輸入包含數字的號碼！');
+            return;
+        }
+
+        // 轉換為整數進行 80 取餘數運算
+        const fullNumber = parseInt(numberStr, 10);
+        let remainder = fullNumber % 80;
+        if (remainder === 0) remainder = 80;
+
+        // 尋找對應資料
+        const result = numerologyData.find(item => item.number === remainder) || numerologyData[0];
+        
+        // 觸發 GA4 事件
+        gtag('event', 'calculate_number', {
+            'event_category': 'numerology',
+            'value': remainder
+        });
+
+        renderCard(result);
+    }
+
+    function renderCard(data) {
+        document.getElementById('resultCard').style.display = 'block';
+        document.getElementById('actionButtons').style.display = 'flex';
+        
+        document.getElementById('bgNumber').innerText = data.number;
+        document.getElementById('cardLevel').innerText = `【 ${data.level} 】`;
+        
+        const titleEl = document.getElementById('cardTitle');
+        titleEl.innerText = data.title;
+        // 提取色碼套用到標題
+        const colorHex = data.lucky_color.split(' ')[0]; 
+        titleEl.style.color = colorHex;
+        
+        document.getElementById('cardDesc').innerText = data.description;
+        document.getElementById('cardAdvice').innerText = `💡 處世建議：\n${data.advice}`;
+        document.getElementById('cardColor').innerText = `✨ 幸運色：${data.lucky_color}`;
+    }
+
+    async function downloadCard() {
+        gtag('event', 'download_result_card');
+        const card = document.getElementById('resultCard');
+        
+        try {
+            const canvas = await html2canvas(card, {
+                scale: 2, // 提高畫質
+                backgroundColor: '#1E1E1E'
+            });
+            
+            const link = document.createElement('a');
+            link.download = '數律共鳴_解析圖卡.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        } catch (err) {
+            console.error('生成圖卡失敗:', err);
+            alert('圖卡生成失敗，請稍後再試。');
+        }
+    }
+
+    async function shareCard() {
+        gtag('event', 'share_result');
+        if (navigator.share) {
+            try {
+                await navigator.share({
+                    title: '數律共鳴_81理數核心解析',
+                    text: '我剛剛測試了號碼理數，結果超神準！你也來測測看：',
+                    url: window.location.href,
+                });
+            } catch (err) {
+                console.log('分享取消或失敗:', err);
+            }
+        } else {
+            alert('您的瀏覽器不支援原生分享，請直接複製網址分享！');
+        }
+    }
+</script>
+
+</body>
+</html>
